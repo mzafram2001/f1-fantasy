@@ -18,7 +18,7 @@
             "Sprint": null,
             "Race": "2026-11-29T16:00:00Z"
         },
-        "Generated_At": "2026-11-29T10:11:16.793979"
+        "Generated_At": "2026-11-30T11:26:56.544977"
     },
     "Drivers": [
         {
@@ -26,117 +26,117 @@
             "Driver_Code": "ANT",
             "Team_Name": "Mercedes",
             "Team_Code": "MER",
-            "Round_Fantasy_Points": 9.0,
-            "Season_Fantasy_Points": 822.0,
+            "Round_Fantasy_Points": 47.0,
+            "Season_Fantasy_Points": 860.0,
             "Selected_Percentage": 0.37,
             "Value": 27.7,
             "Qualifying_Points": 9.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 38.0
         },
         {
             "Driver_Name": "M. Verstappen",
             "Driver_Code": "VER",
             "Team_Name": "Red Bull Racing",
             "Team_Code": "RED",
-            "Round_Fantasy_Points": 5.0,
-            "Season_Fantasy_Points": 692.0,
+            "Round_Fantasy_Points": 22.0,
+            "Season_Fantasy_Points": 709.0,
             "Selected_Percentage": 0.21,
             "Value": 29.4,
             "Qualifying_Points": 5.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 17.0
         },
         {
             "Driver_Name": "L. Hamilton",
             "Driver_Code": "HAM",
             "Team_Name": "Ferrari",
             "Team_Code": "FER",
-            "Round_Fantasy_Points": 2.0,
-            "Season_Fantasy_Points": 582.0,
+            "Round_Fantasy_Points": 15.0,
+            "Season_Fantasy_Points": 595.0,
             "Selected_Percentage": 0.18,
             "Value": 25.4,
             "Qualifying_Points": 2.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 13.0
         },
         {
             "Driver_Name": "C. Leclerc",
             "Driver_Code": "LEC",
             "Team_Name": "Ferrari",
             "Team_Code": "FER",
-            "Round_Fantasy_Points": 4.0,
-            "Season_Fantasy_Points": 543.0,
+            "Round_Fantasy_Points": 14.0,
+            "Season_Fantasy_Points": 553.0,
             "Selected_Percentage": 0.25,
             "Value": 24.9,
             "Qualifying_Points": 4.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 10.0
         },
         {
             "Driver_Name": "G. Russell",
             "Driver_Code": "RUS",
             "Team_Name": "Mercedes",
             "Team_Code": "MER",
-            "Round_Fantasy_Points": 10.0,
-            "Season_Fantasy_Points": 511.0,
+            "Round_Fantasy_Points": 30.0,
+            "Season_Fantasy_Points": 531.0,
             "Selected_Percentage": 0.21,
             "Value": 27.1,
             "Qualifying_Points": 10.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 20.0
         },
         {
             "Driver_Name": "L. Norris",
             "Driver_Code": "NOR",
             "Team_Name": "McLaren",
             "Team_Code": "MCL",
-            "Round_Fantasy_Points": 8.0,
-            "Season_Fantasy_Points": 488.0,
+            "Round_Fantasy_Points": 20.0,
+            "Season_Fantasy_Points": 500.0,
             "Selected_Percentage": 0.09,
             "Value": 26.3,
             "Qualifying_Points": 8.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 12.0
         },
         {
             "Driver_Name": "O. Piastri",
             "Driver_Code": "PIA",
             "Team_Name": "McLaren",
             "Team_Code": "MCL",
-            "Round_Fantasy_Points": 7.0,
-            "Season_Fantasy_Points": 366.0,
+            "Round_Fantasy_Points": 36.0,
+            "Season_Fantasy_Points": 395.0,
             "Selected_Percentage": 0.09,
             "Value": 22.8,
             "Qualifying_Points": 7.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 29.0
         },
         {
             "Driver_Name": "L. Lawson",
             "Driver_Code": "LAW",
             "Team_Name": "Racing Bulls",
             "Team_Code": "VRB",
-            "Round_Fantasy_Points": 1.0,
-            "Season_Fantasy_Points": 276.0,
+            "Round_Fantasy_Points": 6.0,
+            "Season_Fantasy_Points": 281.0,
             "Selected_Percentage": 0.29,
             "Value": 12.3,
             "Qualifying_Points": 1.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 5.0
         },
         {
             "Driver_Name": "I. Hadjar",
             "Driver_Code": "HAD",
             "Team_Name": "Red Bull Racing",
             "Team_Code": "RED",
-            "Round_Fantasy_Points": 6.0,
-            "Season_Fantasy_Points": 273.0,
+            "Round_Fantasy_Points": 14.0,
+            "Season_Fantasy_Points": 281.0,
             "Selected_Percentage": 0.29,
             "Value": 16.7,
             "Qualifying_Points": 6.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 8.0
         },
         {
             "Driver_Name": "P. Gasly",
@@ -156,52 +156,52 @@
             "Driver_Code": "SAI",
             "Team_Name": "Williams",
             "Team_Code": "WIL",
-            "Round_Fantasy_Points": 0.0,
-            "Season_Fantasy_Points": 152.0,
+            "Round_Fantasy_Points": 4.0,
+            "Season_Fantasy_Points": 156.0,
             "Selected_Percentage": 0.22,
             "Value": 8.4,
             "Qualifying_Points": 0.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
-        },
-        {
-            "Driver_Name": "A. Lindblad",
-            "Driver_Code": "LIN",
-            "Team_Name": "Racing Bulls",
-            "Team_Code": "VRB",
-            "Round_Fantasy_Points": 3.0,
-            "Season_Fantasy_Points": 143.0,
-            "Selected_Percentage": 0.43,
-            "Value": 8.8,
-            "Qualifying_Points": 3.0,
-            "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 4.0
         },
         {
             "Driver_Name": "F. Colapinto",
             "Driver_Code": "COL",
             "Team_Name": "Alpine",
             "Team_Code": "ALP",
-            "Round_Fantasy_Points": 0.0,
-            "Season_Fantasy_Points": 136.0,
+            "Round_Fantasy_Points": 4.0,
+            "Season_Fantasy_Points": 140.0,
             "Selected_Percentage": 0.2,
             "Value": 7.6,
             "Qualifying_Points": 0.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 4.0
+        },
+        {
+            "Driver_Name": "A. Lindblad",
+            "Driver_Code": "LIN",
+            "Team_Name": "Racing Bulls",
+            "Team_Code": "VRB",
+            "Round_Fantasy_Points": -12.0,
+            "Season_Fantasy_Points": 128.0,
+            "Selected_Percentage": 0.43,
+            "Value": 8.8,
+            "Qualifying_Points": 3.0,
+            "Sprint_Points": 0.0,
+            "Race_Points": -15.0
         },
         {
             "Driver_Name": "G. Bortoleto",
             "Driver_Code": "BOR",
             "Team_Name": "Audi",
             "Team_Code": "AUD",
-            "Round_Fantasy_Points": 0.0,
-            "Season_Fantasy_Points": 117.0,
+            "Round_Fantasy_Points": 8.0,
+            "Season_Fantasy_Points": 125.0,
             "Selected_Percentage": 0.33,
             "Value": 7.0,
             "Qualifying_Points": 0.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 8.0
         },
         {
             "Driver_Name": "O. Bearman",
@@ -221,214 +221,214 @@
             "Driver_Code": "HUL",
             "Team_Name": "Audi",
             "Team_Code": "AUD",
-            "Round_Fantasy_Points": 0.0,
-            "Season_Fantasy_Points": 64.0,
+            "Round_Fantasy_Points": 6.0,
+            "Season_Fantasy_Points": 70.0,
             "Selected_Percentage": 0.33,
             "Value": 7.0,
             "Qualifying_Points": 0.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
-        },
-        {
-            "Driver_Name": "F. Alonso",
-            "Driver_Code": "ALO",
-            "Team_Name": "Aston Martin",
-            "Team_Code": "AST",
-            "Round_Fantasy_Points": 0.0,
-            "Season_Fantasy_Points": 36.0,
-            "Selected_Percentage": 0.1,
-            "Value": 4.2,
-            "Qualifying_Points": 0.0,
-            "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 6.0
         },
         {
             "Driver_Name": "S. Perez",
             "Driver_Code": "PER",
             "Team_Name": "Cadillac",
             "Team_Code": "CAD",
-            "Round_Fantasy_Points": 0.0,
-            "Season_Fantasy_Points": 25.0,
+            "Round_Fantasy_Points": 7.0,
+            "Season_Fantasy_Points": 32.0,
             "Selected_Percentage": 0.21,
             "Value": 3.0,
             "Qualifying_Points": 0.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 7.0
+        },
+        {
+            "Driver_Name": "F. Alonso",
+            "Driver_Code": "ALO",
+            "Team_Name": "Aston Martin",
+            "Team_Code": "AST",
+            "Round_Fantasy_Points": -16.0,
+            "Season_Fantasy_Points": 20.0,
+            "Selected_Percentage": 0.1,
+            "Value": 4.2,
+            "Qualifying_Points": 0.0,
+            "Sprint_Points": 0.0,
+            "Race_Points": -16.0
         },
         {
             "Driver_Name": "R. Câmara",
             "Driver_Code": "CAM",
             "Team_Name": "Haas F1 Team",
             "Team_Code": "HAA",
-            "Round_Fantasy_Points": 0.0,
-            "Season_Fantasy_Points": -3.0,
+            "Round_Fantasy_Points": 6.0,
+            "Season_Fantasy_Points": 3.0,
             "Selected_Percentage": 0.01,
             "Value": 4.8,
             "Qualifying_Points": 0.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 6.0
         },
         {
             "Driver_Name": "A. Albon",
             "Driver_Code": "ALB",
             "Team_Name": "Williams",
             "Team_Code": "WIL",
-            "Round_Fantasy_Points": 0.0,
-            "Season_Fantasy_Points": -11.0,
+            "Round_Fantasy_Points": 4.0,
+            "Season_Fantasy_Points": -7.0,
             "Selected_Percentage": 0.11,
             "Value": 3.8,
             "Qualifying_Points": 0.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 4.0
         },
         {
             "Driver_Name": "V. Bottas",
             "Driver_Code": "BOT",
             "Team_Name": "Cadillac",
             "Team_Code": "CAD",
-            "Round_Fantasy_Points": 0.0,
-            "Season_Fantasy_Points": -136.0,
+            "Round_Fantasy_Points": 5.0,
+            "Season_Fantasy_Points": -131.0,
             "Selected_Percentage": 0.19,
             "Value": 3.0,
             "Qualifying_Points": 0.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 5.0
         },
         {
             "Driver_Name": "L. Stroll",
             "Driver_Code": "STR",
             "Team_Name": "Aston Martin",
             "Team_Code": "AST",
-            "Round_Fantasy_Points": 0.0,
-            "Season_Fantasy_Points": -162.0,
+            "Round_Fantasy_Points": -19.0,
+            "Season_Fantasy_Points": -181.0,
             "Selected_Percentage": 0.04,
             "Value": 3.0,
             "Qualifying_Points": 0.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": -19.0
         }
     ],
     "Teams": [
         {
             "Team_Name": "Mercedes",
             "Team_Code": "MER",
-            "Round_Fantasy_Points": 29.0,
-            "Season_Fantasy_Points": 1661.0,
+            "Round_Fantasy_Points": 92.0,
+            "Season_Fantasy_Points": 1724.0,
             "Selected_Percentage": 0.35,
             "Value": 34.0,
             "Qualifying_Points": 29.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 63.0
         },
         {
             "Team_Name": "Ferrari",
             "Team_Code": "FER",
-            "Round_Fantasy_Points": 16.0,
-            "Season_Fantasy_Points": 1381.0,
+            "Round_Fantasy_Points": 44.0,
+            "Season_Fantasy_Points": 1409.0,
             "Selected_Percentage": 0.39,
             "Value": 29.4,
             "Qualifying_Points": 16.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 28.0
         },
         {
             "Team_Name": "Red Bull Racing",
             "Team_Code": "RED",
-            "Round_Fantasy_Points": 21.0,
-            "Season_Fantasy_Points": 1197.0,
+            "Round_Fantasy_Points": 51.0,
+            "Season_Fantasy_Points": 1227.0,
             "Selected_Percentage": 0.09,
             "Value": 33.9,
             "Qualifying_Points": 21.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 30.0
         },
         {
             "Team_Name": "McLaren",
             "Team_Code": "MCL",
-            "Round_Fantasy_Points": 25.0,
-            "Season_Fantasy_Points": 1127.0,
+            "Round_Fantasy_Points": 61.0,
+            "Season_Fantasy_Points": 1163.0,
             "Selected_Percentage": 0.1,
             "Value": 33.6,
             "Qualifying_Points": 25.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 36.0
         },
         {
             "Team_Name": "Racing Bulls",
             "Team_Code": "VRB",
-            "Round_Fantasy_Points": 14.0,
-            "Season_Fantasy_Points": 659.0,
+            "Round_Fantasy_Points": 19.0,
+            "Season_Fantasy_Points": 664.0,
             "Selected_Percentage": 0.33,
             "Value": 18.9,
             "Qualifying_Points": 14.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 5.0
         },
         {
             "Team_Name": "Alpine",
             "Team_Code": "ALP",
-            "Round_Fantasy_Points": 3.0,
-            "Season_Fantasy_Points": 460.0,
+            "Round_Fantasy_Points": 9.0,
+            "Season_Fantasy_Points": 466.0,
             "Selected_Percentage": 0.07,
             "Value": 18.2,
             "Qualifying_Points": 3.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 6.0
         },
         {
             "Team_Name": "Audi",
             "Team_Code": "AUD",
-            "Round_Fantasy_Points": 3.0,
-            "Season_Fantasy_Points": 358.0,
+            "Round_Fantasy_Points": 27.0,
+            "Season_Fantasy_Points": 382.0,
             "Selected_Percentage": 0.21,
             "Value": 12.8,
             "Qualifying_Points": 3.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 24.0
         },
         {
             "Team_Name": "Haas F1 Team",
             "Team_Code": "HAA",
-            "Round_Fantasy_Points": 3.0,
-            "Season_Fantasy_Points": 324.0,
+            "Round_Fantasy_Points": 9.0,
+            "Season_Fantasy_Points": 330.0,
             "Selected_Percentage": 0.23,
             "Value": 12.0,
             "Qualifying_Points": 3.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 6.0
         },
         {
             "Team_Name": "Williams",
             "Team_Code": "WIL",
-            "Round_Fantasy_Points": -1.0,
-            "Season_Fantasy_Points": 246.0,
+            "Round_Fantasy_Points": 12.0,
+            "Season_Fantasy_Points": 259.0,
             "Selected_Percentage": 0.09,
             "Value": 13.8,
             "Qualifying_Points": -1.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
-        },
-        {
-            "Team_Name": "Aston Martin",
-            "Team_Code": "AST",
-            "Round_Fantasy_Points": -1.0,
-            "Season_Fantasy_Points": -77.0,
-            "Selected_Percentage": 0.04,
-            "Value": 3.3,
-            "Qualifying_Points": -1.0,
-            "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 13.0
         },
         {
             "Team_Name": "Cadillac",
             "Team_Code": "CAD",
-            "Round_Fantasy_Points": -1.0,
-            "Season_Fantasy_Points": -117.0,
+            "Round_Fantasy_Points": 13.0,
+            "Season_Fantasy_Points": -103.0,
             "Selected_Percentage": 0.09,
             "Value": 3.0,
             "Qualifying_Points": -1.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 0.0
+            "Race_Points": 14.0
+        },
+        {
+            "Team_Name": "Aston Martin",
+            "Team_Code": "AST",
+            "Round_Fantasy_Points": -34.0,
+            "Season_Fantasy_Points": -110.0,
+            "Selected_Percentage": 0.04,
+            "Value": 3.3,
+            "Qualifying_Points": -1.0,
+            "Sprint_Points": 0.0,
+            "Race_Points": -33.0
         }
     ]
 }
