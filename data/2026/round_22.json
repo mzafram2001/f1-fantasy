@@ -18,7 +18,7 @@
             "Sprint": null,
             "Race": "2026-11-29T16:00:00Z"
         },
-        "Generated_At": "2026-11-30T11:26:56.544977"
+        "Generated_At": "2026-12-01T19:04:16.206296"
     },
     "Drivers": [
         {
@@ -356,13 +356,13 @@
         {
             "Team_Name": "Racing Bulls",
             "Team_Code": "VRB",
-            "Round_Fantasy_Points": 19.0,
-            "Season_Fantasy_Points": 664.0,
+            "Round_Fantasy_Points": 29.0,
+            "Season_Fantasy_Points": 674.0,
             "Selected_Percentage": 0.33,
             "Value": 18.9,
             "Qualifying_Points": 14.0,
             "Sprint_Points": 0.0,
-            "Race_Points": 5.0
+            "Race_Points": 15.0
         },
         {
             "Team_Name": "Alpine",

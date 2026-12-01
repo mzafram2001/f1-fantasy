@@ -138,7 +138,7 @@ Both driver and team arrays share standardized attributes:
 | <img src='src/constructors/fer-2026.svg' width='44' height='32' align='center'> | 1409.0 pts | $29.7M | 39% |
 | <img src='src/constructors/red-2026.svg' width='44' height='32' align='center'> | 1227.0 pts | $34.0M | 9% |
 | <img src='src/constructors/mcl-2026.svg' width='44' height='32' align='center'> | 1163.0 pts | $33.9M | 10% |
-| <img src='src/constructors/vrb-2026.svg' width='44' height='32' align='center'> | 664.0 pts | $19.2M | 33% |
+| <img src='src/constructors/vrb-2026.svg' width='44' height='32' align='center'> | 674.0 pts | $19.2M | 33% |
 | <img src='src/constructors/alp-2026.svg' width='44' height='32' align='center'> | 466.0 pts | $18.8M | 7% |
 | <img src='src/constructors/aud-2026.svg' width='44' height='32' align='center'> | 382.0 pts | $13.4M | 21% |
 | <img src='src/constructors/haa-2026.svg' width='44' height='32' align='center'> | 330.0 pts | $11.8M | 23% |
@@ -320,4 +320,4 @@ print(df_drivers.sort_values(by="Season_Fantasy_Points", ascending=False).head()
 >
 > ☕ If this dataset saves you time in your analysis, you can also [buy me a coffee on Ko-fi](https://ko-fi.com/mzm0102).
 <br>
-<!-- LAST_CHECKED_START -->Last checked: 2026-11-30<!-- LAST_CHECKED_END -->
+<!-- LAST_CHECKED_START -->Last checked: 2026-12-01<!-- LAST_CHECKED_END -->
