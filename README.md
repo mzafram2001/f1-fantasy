@@ -108,7 +108,7 @@ Both driver and team arrays share standardized attributes:
 | Driver | Total fantasy pts | Value | Selected % |
 | :--- | :--- | :--- | :--- |
 | <img src='src/drivers/ant-mer-2026.svg' width='44' height='32' align='center'> | 860.0 pts | $28.0M | 37% |
-| <img src='src/drivers/ver-red-2026.svg' width='44' height='32' align='center'> | 709.0 pts | $29.7M | 21% |
+| <img src='src/drivers/ver-red-2026.svg' width='44' height='32' align='center'> | 709.0 pts | $29.7M | 22% |
 | <img src='src/drivers/ham-fer-2026.svg' width='44' height='32' align='center'> | 595.0 pts | $25.5M | 18% |
 | <img src='src/drivers/lec-fer-2026.svg' width='44' height='32' align='center'> | 553.0 pts | $24.8M | 25% |
 | <img src='src/drivers/rus-mer-2026.svg' width='44' height='32' align='center'> | 531.0 pts | $27.2M | 21% |
@@ -320,4 +320,4 @@ print(df_drivers.sort_values(by="Season_Fantasy_Points", ascending=False).head()
 >
 > ☕ If this dataset saves you time in your analysis, you can also [buy me a coffee on Ko-fi](https://ko-fi.com/mzm0102).
 <br>
-<!-- LAST_CHECKED_START -->Last checked: 2026-12-04<!-- LAST_CHECKED_END -->
+<!-- LAST_CHECKED_START -->Last checked: 2026-12-05<!-- LAST_CHECKED_END -->
