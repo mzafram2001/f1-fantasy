@@ -107,19 +107,19 @@ Both driver and team arrays share standardized attributes:
 
 | Driver | Total fantasy pts | Value | Selected % |
 | :--- | :--- | :--- | :--- |
-| <img src='src/drivers/ant-mer-2026.svg' width='44' height='32' align='center'> | 860.0 pts | $28.0M | 37% |
-| <img src='src/drivers/ver-red-2026.svg' width='44' height='32' align='center'> | 709.0 pts | $29.7M | 22% |
-| <img src='src/drivers/ham-fer-2026.svg' width='44' height='32' align='center'> | 595.0 pts | $25.5M | 18% |
-| <img src='src/drivers/lec-fer-2026.svg' width='44' height='32' align='center'> | 553.0 pts | $24.8M | 25% |
-| <img src='src/drivers/rus-mer-2026.svg' width='44' height='32' align='center'> | 531.0 pts | $27.2M | 21% |
-| <img src='src/drivers/nor-mcl-2026.svg' width='44' height='32' align='center'> | 500.0 pts | $26.6M | 9% |
-| <img src='src/drivers/pia-mcl-2026.svg' width='44' height='32' align='center'> | 395.0 pts | $23.1M | 9% |
-| <img src='src/drivers/law-vrb-2026.svg' width='44' height='32' align='center'> | 281.0 pts | $12.1M | 28% |
-| <img src='src/drivers/had-red-2026.svg' width='44' height='32' align='center'> | 281.0 pts | $16.9M | 28% |
+| <img src='src/drivers/ant-mer-2026.svg' width='44' height='32' align='center'> | 869.0 pts | $28.0M | 37% |
+| <img src='src/drivers/ver-red-2026.svg' width='44' height='32' align='center'> | 716.0 pts | $29.7M | 22% |
+| <img src='src/drivers/ham-fer-2026.svg' width='44' height='32' align='center'> | 600.0 pts | $25.5M | 18% |
+| <img src='src/drivers/lec-fer-2026.svg' width='44' height='32' align='center'> | 556.0 pts | $24.8M | 25% |
+| <img src='src/drivers/rus-mer-2026.svg' width='44' height='32' align='center'> | 539.0 pts | $27.2M | 21% |
+| <img src='src/drivers/nor-mcl-2026.svg' width='44' height='32' align='center'> | 504.0 pts | $26.6M | 9% |
+| <img src='src/drivers/pia-mcl-2026.svg' width='44' height='32' align='center'> | 401.0 pts | $23.1M | 9% |
+| <img src='src/drivers/had-red-2026.svg' width='44' height='32' align='center'> | 291.0 pts | $16.9M | 28% |
+| <img src='src/drivers/law-vrb-2026.svg' width='44' height='32' align='center'> | 282.0 pts | $12.1M | 28% |
 | <img src='src/drivers/gas-alp-2026.svg' width='44' height='32' align='center'> | 172.0 pts | $9.6M | 21% |
 | <img src='src/drivers/sai-wil-2026.svg' width='44' height='32' align='center'> | 156.0 pts | $8.6M | 22% |
 | <img src='src/drivers/col-alp-2026.svg' width='44' height='32' align='center'> | 140.0 pts | $8.2M | 20% |
-| <img src='src/drivers/lin-vrb-2026.svg' width='44' height='32' align='center'> | 128.0 pts | $8.2M | 43% |
+| <img src='src/drivers/lin-vrb-2026.svg' width='44' height='32' align='center'> | 130.0 pts | $8.2M | 43% |
 | <img src='src/drivers/bor-aud-2026.svg' width='44' height='32' align='center'> | 125.0 pts | $7.6M | 33% |
 | <img src='src/drivers/bea-haa-2026.svg' width='44' height='32' align='center'> | 83.0 pts | $5.0M | 52% |
 | <img src='src/drivers/hul-aud-2026.svg' width='44' height='32' align='center'> | 70.0 pts | $7.2M | 33% |
@@ -134,17 +134,17 @@ Both driver and team arrays share standardized attributes:
 
 | Team | Total fantasy pts | Value | Selected % |
 | :--- | :--- | :--- | :--- |
-| <img src='src/constructors/mer-2026.svg' width='44' height='32' align='center'> | 1724.0 pts | $34.0M | 36% |
-| <img src='src/constructors/fer-2026.svg' width='44' height='32' align='center'> | 1409.0 pts | $29.7M | 39% |
-| <img src='src/constructors/red-2026.svg' width='44' height='32' align='center'> | 1227.0 pts | $34.0M | 9% |
-| <img src='src/constructors/mcl-2026.svg' width='44' height='32' align='center'> | 1163.0 pts | $33.9M | 10% |
-| <img src='src/constructors/vrb-2026.svg' width='44' height='32' align='center'> | 674.0 pts | $19.2M | 33% |
-| <img src='src/constructors/alp-2026.svg' width='44' height='32' align='center'> | 466.0 pts | $18.8M | 7% |
-| <img src='src/constructors/aud-2026.svg' width='44' height='32' align='center'> | 382.0 pts | $13.4M | 21% |
-| <img src='src/constructors/haa-2026.svg' width='44' height='32' align='center'> | 330.0 pts | $11.8M | 23% |
-| <img src='src/constructors/wil-2026.svg' width='44' height='32' align='center'> | 259.0 pts | $13.2M | 9% |
-| <img src='src/constructors/cad-2026.svg' width='44' height='32' align='center'> | -103.0 pts | $3.0M | 9% |
-| <img src='src/constructors/ast-2026.svg' width='44' height='32' align='center'> | -110.0 pts | $3.0M | 4% |
+| <img src='src/constructors/mer-2026.svg' width='44' height='32' align='center'> | 1751.0 pts | $34.0M | 36% |
+| <img src='src/constructors/fer-2026.svg' width='44' height='32' align='center'> | 1427.0 pts | $29.7M | 39% |
+| <img src='src/constructors/red-2026.svg' width='44' height='32' align='center'> | 1254.0 pts | $34.0M | 9% |
+| <img src='src/constructors/mcl-2026.svg' width='44' height='32' align='center'> | 1183.0 pts | $33.9M | 10% |
+| <img src='src/constructors/vrb-2026.svg' width='44' height='32' align='center'> | 687.0 pts | $19.2M | 33% |
+| <img src='src/constructors/alp-2026.svg' width='44' height='32' align='center'> | 469.0 pts | $18.8M | 7% |
+| <img src='src/constructors/aud-2026.svg' width='44' height='32' align='center'> | 385.0 pts | $13.4M | 21% |
+| <img src='src/constructors/haa-2026.svg' width='44' height='32' align='center'> | 331.0 pts | $11.8M | 23% |
+| <img src='src/constructors/wil-2026.svg' width='44' height='32' align='center'> | 260.0 pts | $13.2M | 9% |
+| <img src='src/constructors/cad-2026.svg' width='44' height='32' align='center'> | -104.0 pts | $3.0M | 9% |
+| <img src='src/constructors/ast-2026.svg' width='44' height='32' align='center'> | -111.0 pts | $3.0M | 4% |
 
 </details>
 
@@ -320,4 +320,4 @@ print(df_drivers.sort_values(by="Season_Fantasy_Points", ascending=False).head()
 >
 > ☕ If this dataset saves you time in your analysis, you can also [buy me a coffee on Ko-fi](https://ko-fi.com/mzm0102).
 <br>
-<!-- LAST_CHECKED_START -->Last checked: 2026-12-05<!-- LAST_CHECKED_END -->
+<!-- LAST_CHECKED_START -->Last checked: 2026-12-06<!-- LAST_CHECKED_END -->
