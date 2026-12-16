@@ -1,7 +1,7 @@
 import asyncio
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from fantasy import APIClient, Client
 from meta_utils import build_meta, fetch_season_schedule
 
@@ -10,6 +10,9 @@ TEAM_CODE_OVERRIDES = {
     "RBS": "VRB",
     "RBR": "RED",
 }
+
+# Días tras la fecha de carrera durante los cuales una ronda sigue pudiendo actualizarse
+ROUND_GRACE_DAYS = 5
 
 
 def safe_float(value, default=0.0):
@@ -42,10 +45,87 @@ def is_active(item):
     return str(item.get("IsActive", "")).strip() == "1"
 
 
+def parse_race_date(race_info):
+    """
+    Extrae la fecha de la carrera desde race_info.
+    Ajusta las claves si meta_utils.py usa otro nombre para la fecha.
+    """
+    if not isinstance(race_info, dict):
+        return None
+
+    raw_date = (
+        race_info.get("date")
+        or race_info.get("race_date")
+        or race_info.get("Date")
+    )
+    if not raw_date:
+        return None
+
+    try:
+        return datetime.fromisoformat(str(raw_date)[:10]).date()
+    except ValueError:
+        return None
+
+
+def is_round_started(race_info):
+    """
+    Devuelve True si la fecha de la carrera ya ha llegado
+    (o si el calendario no incluye fecha para esa ronda).
+    """
+    race_date = parse_race_date(race_info)
+    if race_date is None:
+        return True
+    # Cambia race_date por (race_date - timedelta(days=2)) si quieres registrar desde el viernes
+    return datetime.now().date() >= race_date
+
+
+def is_round_closed(season, race_id, race_info, grace_days=ROUND_GRACE_DAYS):
+    """
+    Devuelve True si el JSON de la ronda ya existe y han pasado suficientes días
+    tras la carrera como para darla por consolidada.
+    """
+    filename = f"data/{season}/round_{race_id:02d}.json"
+    if not os.path.exists(filename):
+        return False
+
+    race_date = parse_race_date(race_info)
+    if race_date is None:
+        return False
+
+    return datetime.now().date() > (race_date + timedelta(days=grace_days))
+
+
+def is_stale_previous_season(season, race_id, processed_drivers):
+    """
+    Solo para la Ronda 1: compara pilotos, puntos de ronda y precios con la Ronda 1
+    de la temporada anterior para detectar si la API todavía no se ha reiniciado.
+    """
+    if race_id != 1 or not processed_drivers:
+        return False
+
+    prev_file = f"data/{season - 1}/round_01.json"
+    if not os.path.exists(prev_file):
+        return False
+
+    try:
+        with open(prev_file, "r", encoding="utf-8") as f:
+            prev_data = json.load(f)
+    except Exception:
+        return False
+
+    def snapshot(drivers):
+        return {
+            (d["Driver_Code"], d["Round_Fantasy_Points"], d["Value"])
+            for d in drivers
+        }
+
+    return snapshot(processed_drivers) == snapshot(prev_data.get("Drivers", []))
+
+
 def load_previous_round_totals(season, previous_race_id):
     """
-    Si se procesa una ronda individual, lee el JSON de la ronda previa
-    para mantener la continuidad de los puntos acumulados.
+    Lee el JSON de una ronda previa para mantener la continuidad
+    de los puntos acumulados de la temporada.
     """
     filename = f"data/{season}/round_{previous_race_id:02d}.json"
     if not os.path.exists(filename):
@@ -160,20 +240,6 @@ async def process_single_round(client, race_id, season, cumulative_drivers, cumu
 
     team_code_by_name = {t["Team_Name"]: t["Team_Code"] for t in processed_teams}
 
-    for t in processed_teams:
-        code = t["Team_Code"]
-        prev_points = cumulative_teams.get(code, 0.0)
-        round_points = t["Round_Fantasy_Points"]
-        total = round(prev_points + round_points, 1)
-
-        cumulative_teams[code] = total
-        t["Season_Fantasy_Points"] = total
-
-    processed_teams.sort(
-        key=lambda x: x["Season_Fantasy_Points"],
-        reverse=True,
-    )
-
     # 2. PROCESAMIENTO DE PILOTOS ACTIVOS
     raw_drivers = [
         i for i in items
@@ -206,6 +272,30 @@ async def process_single_round(client, race_id, season, cumulative_drivers, cumu
         for records in drivers_by_code.values()
     ]
 
+    # Comprobación anti-datos viejos antes de acumular o guardar
+    if is_stale_previous_season(season, race_id, processed_drivers):
+        print(
+            f"⚠️ Ronda 1: Los datos coinciden con la temporada {season - 1}. "
+            "La API probablemente aún no se ha reiniciado."
+        )
+        return False
+
+    # Acumulación de puntos de equipos
+    for t in processed_teams:
+        code = t["Team_Code"]
+        prev_points = cumulative_teams.get(code, 0.0)
+        round_points = t["Round_Fantasy_Points"]
+        total = round(prev_points + round_points, 1)
+
+        cumulative_teams[code] = total
+        t["Season_Fantasy_Points"] = total
+
+    processed_teams.sort(
+        key=lambda x: x["Season_Fantasy_Points"],
+        reverse=True,
+    )
+
+    # Acumulación de puntos de pilotos
     for d in processed_drivers:
         code = d["Driver_Code"]
         prev_points = cumulative_drivers.get(code, 0.0)
@@ -253,6 +343,21 @@ async def main():
     print(f"🚀 Descargando e historizando rondas de la temporada {season}...\n")
 
     for race_id in range(1, max_rondas + 1):
+        race_info = schedule.get(race_id)
+
+        if not is_round_started(race_info):
+            print(f"⏭️ Ronda {race_id}: Aún no se ha disputado. Bucle finalizado.")
+            break
+
+        if is_round_closed(season, race_id, race_info):
+            print(f"✅ Ronda {race_id}: Ya cerrada localmente, cargando acumulados.")
+            prev_d, prev_t = load_previous_round_totals(season, race_id)
+            cumulative_drivers.clear()
+            cumulative_drivers.update(prev_d)
+            cumulative_teams.clear()
+            cumulative_teams.update(prev_t)
+            continue
+
         print(f"Procesando Ronda {race_id}...")
         exito = await process_single_round(
             client,
@@ -260,7 +365,7 @@ async def main():
             season,
             cumulative_drivers,
             cumulative_teams,
-            race_info=schedule.get(race_id),
+            race_info=race_info,
         )
 
         if not exito:
