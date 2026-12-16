@@ -26,6 +26,28 @@ def get_round_files(season_dir, is_latest_season=False):
     return os.path.join(season_dir, files[-1]), None
 
 
+def has_round_points(round_data):
+    """Comprueba si la ronda ya tiene puntos registrados en pista."""
+    if not round_data:
+        return False
+
+    point_keys = (
+        "Round_Fantasy_Points",
+        "Race_Points",
+        "Qualifying_Points",
+        "Sprint_Points",
+    )
+    for group in ("Drivers", "Teams"):
+        for item in round_data.get(group, []):
+            for key in point_keys:
+                try:
+                    if abs(float(item.get(key) or 0)) > 0:
+                        return True
+                except (ValueError, TypeError):
+                    continue
+    return False
+
+
 def format_percentage(val):
     try:
         return f"{int(float(val) * 100)}%"
@@ -35,24 +57,38 @@ def format_percentage(val):
 
 def generate_season_markdown(base_json_path, latest_json_path=None, is_latest_season=False):
     with open(base_json_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
+        base_data = json.load(f)
 
-    latest_drivers_map = {}
-    latest_teams_map = {}
     latest_data = None
     if latest_json_path and os.path.exists(latest_json_path):
         with open(latest_json_path, "r", encoding="utf-8") as f:
             latest_data = json.load(f)
-            latest_drivers_map = {
-                d.get("Driver_Code"): d for d in latest_data.get("Drivers", [])
-            }
-            latest_teams_map = {
-                t.get("Team_Code"): t for t in latest_data.get("Teams", [])
-            }
+
+    base_drivers_map = {
+        d.get("Driver_Code"): d for d in base_data.get("Drivers", [])
+    }
+    base_teams_map = {
+        t.get("Team_Code"): t for t in base_data.get("Teams", [])
+    }
+
+    latest_drivers_map = (
+        {d.get("Driver_Code"): d for d in latest_data.get("Drivers", [])}
+        if latest_data
+        else {}
+    )
+    latest_teams_map = (
+        {t.get("Team_Code"): t for t in latest_data.get("Teams", [])}
+        if latest_data
+        else {}
+    )
+
+    # Si el último archivo ya tiene puntos (ej. Abu Dhabi), usamos sus metadatos y parrilla.
+    # Si no tiene puntos aún (pre-carrera), mantenemos los metadatos de la ronda anterior.
+    primary_data = latest_data if has_round_points(latest_data) else base_data
 
     team_code_map = {
         t.get("Team_Name"): t.get("Team_Code", "unk").lower()
-        for t in data.get("Teams", [])
+        for t in base_data.get("Teams", [])
     }
     if latest_data:
         team_code_map.update({
@@ -60,39 +96,49 @@ def generate_season_markdown(base_json_path, latest_json_path=None, is_latest_se
             for t in latest_data.get("Teams", [])
         })
 
-    def get_best_val(item_code, key, maps, base_item, default=0, is_market_data=False):
-        latest_item = maps.get(item_code, base_item)
-        val = latest_item.get(key)
+    def get_best_val(item_code, key, preferred_map, fallback_map, default=0, is_market_data=False):
+        preferred_item = preferred_map.get(item_code, {})
+        fallback_item = fallback_map.get(item_code, {})
 
-        if val is None or val == "":
-            return base_item.get(key, default)
+        val = preferred_item.get(key)
+        if val is not None and val != "" and not (is_market_data and (val == 0 or val == 0.0)):
+            return val
 
-        if is_market_data and (val == 0 or val == 0.0):
-            return base_item.get(key, default)
+        fb_val = fallback_item.get(key)
+        if fb_val is not None and fb_val != "":
+            return fb_val
 
-        return val
+        return default
 
-    meta = data.get("Meta", {})
+    meta = primary_data.get("Meta", {})
     season = meta.get("Season", meta.get("season", "N/A"))
     race_id = meta.get("Race_Id", meta.get("race_id", 0))
     event_name = meta.get("Event_Name")
     circuit = meta.get("Circuit") or {}
     circuit_svg = circuit.get("Svg_Path")
 
-    drivers = data.get("Drivers", [])
+    drivers = primary_data.get("Drivers", [])
     sorted_drivers = sorted(
         drivers,
         key=lambda x: get_best_val(
-            x.get("Driver_Code"), "Season_Fantasy_Points", latest_drivers_map, x, default=0
+            x.get("Driver_Code"),
+            "Season_Fantasy_Points",
+            latest_drivers_map,
+            base_drivers_map,
+            default=0,
         ),
         reverse=True,
     )
 
-    teams = data.get("Teams", [])
+    teams = primary_data.get("Teams", [])
     sorted_teams = sorted(
         teams,
         key=lambda x: get_best_val(
-            x.get("Team_Code"), "Season_Fantasy_Points", latest_teams_map, x, default=0
+            x.get("Team_Code"),
+            "Season_Fantasy_Points",
+            latest_teams_map,
+            base_teams_map,
+            default=0,
         ),
         reverse=True,
     )
@@ -115,15 +161,15 @@ def generate_season_markdown(base_json_path, latest_json_path=None, is_latest_se
 
     for d in sorted_drivers:
         d_code = d.get("Driver_Code", "unk")
-        team = get_best_val(d_code, "Team_Name", latest_drivers_map, d, "N/A")
+        team = get_best_val(d_code, "Team_Name", latest_drivers_map, base_drivers_map, "N/A")
 
-        season_pts = get_best_val(d_code, "Season_Fantasy_Points", latest_drivers_map, d)
-        val = get_best_val(d_code, "Value", latest_drivers_map, d, is_market_data=True)
+        season_pts = get_best_val(d_code, "Season_Fantasy_Points", latest_drivers_map, base_drivers_map)
+        val = get_best_val(d_code, "Value", latest_drivers_map, base_drivers_map, is_market_data=True)
         sel = format_percentage(
-            get_best_val(d_code, "Selected_Percentage", latest_drivers_map, d, is_market_data=True)
+            get_best_val(d_code, "Selected_Percentage", latest_drivers_map, base_drivers_map, is_market_data=True)
         )
 
-        raw_t_code = get_best_val(d_code, "Team_Code", latest_drivers_map, d, default=None)
+        raw_t_code = get_best_val(d_code, "Team_Code", latest_drivers_map, base_drivers_map, default=None)
         if raw_t_code and raw_t_code != "N/A":
             t_code = raw_t_code.lower()
         else:
@@ -150,10 +196,10 @@ def generate_season_markdown(base_json_path, latest_json_path=None, is_latest_se
     for t in sorted_teams:
         t_code = t.get("Team_Code", "unk")
 
-        season_pts = get_best_val(t_code, "Season_Fantasy_Points", latest_teams_map, t)
-        val = get_best_val(t_code, "Value", latest_teams_map, t, is_market_data=True)
+        season_pts = get_best_val(t_code, "Season_Fantasy_Points", latest_teams_map, base_teams_map)
+        val = get_best_val(t_code, "Value", latest_teams_map, base_teams_map, is_market_data=True)
         sel = format_percentage(
-            get_best_val(t_code, "Selected_Percentage", latest_teams_map, t, is_market_data=True)
+            get_best_val(t_code, "Selected_Percentage", latest_teams_map, base_teams_map, is_market_data=True)
         )
 
         svg_path = f"src/constructors/{t_code.lower()}-{season}.svg"
