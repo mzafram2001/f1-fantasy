@@ -55,6 +55,48 @@ def format_percentage(val):
         return "0%"
 
 
+def build_circuit_img(circuit_svg, width=56, height=40):
+    """Genera el HTML del circuito adaptado a modo claro/oscuro en GitHub."""
+    if not circuit_svg:
+        return ""
+
+    norm_path = circuit_svg.replace("\\", "/")
+    dirname, filename = os.path.split(norm_path)
+
+    # Si Svg_Path ya incluye black-outline o white-outline, subimos un nivel
+    if os.path.basename(dirname) in ("black-outline", "white-outline"):
+        base_dir = os.path.dirname(dirname)
+    else:
+        base_dir = dirname
+
+    black_path = f"{base_dir}/black-outline/{filename}".lstrip("/")
+    white_path = f"{base_dir}/white-outline/{filename}".lstrip("/")
+
+    has_black = os.path.exists(black_path)
+    has_white = os.path.exists(white_path)
+
+    if has_black and has_white:
+        return (
+            f" <picture>"
+            f"<source media='(prefers-color-scheme: dark)' srcset='{white_path}'>"
+            f"<source media='(prefers-color-scheme: light)' srcset='{black_path}'>"
+            f"<img src='{black_path}' width='{width}' height='{height}' align='center'>"
+            f"</picture>"
+        )
+
+    # Fallback si solo existe una versión o la ruta original
+    fallback = (
+        black_path if has_black
+        else white_path if has_white
+        else norm_path if os.path.exists(norm_path)
+        else None
+    )
+    if fallback:
+        return f" <img src='{fallback}' width='{width}' height='{height}' align='center'>"
+
+    return ""
+
+
 def generate_season_markdown(base_json_path, latest_json_path=None, is_latest_season=False):
     with open(base_json_path, "r", encoding="utf-8") as f:
         base_data = json.load(f)
@@ -145,9 +187,7 @@ def generate_season_markdown(base_json_path, latest_json_path=None, is_latest_se
 
     open_attr = " open" if is_latest_season else ""
     event_suffix = f" · {event_name}" if event_name else ""
-    circuit_img = ""
-    if circuit_svg and os.path.exists(circuit_svg):
-        circuit_img = f" <img src='{circuit_svg}' width='28' height='20' align='center'>"
+    circuit_img = build_circuit_img(circuit_svg, width=56, height=40)
 
     md = [
         f"<details{open_attr}>",
