@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 DATA_DIR = Path("data")
+CIRCUIT_VARIANTS = ("black-outline", "white-outline")
 REQUIRED_META_KEYS = {
     "Id",
     "Season",
@@ -23,6 +24,19 @@ REQUIRED_ENTITY_KEYS = {
     "Sprint_Points",
     "Race_Points",
 }
+
+
+def get_circuit_variant_paths(svg_path):
+    """Resuelve las rutas black-outline y white-outline a partir de Svg_Path."""
+    norm_path = svg_path.replace("\\", "/")
+    dirname, filename = os.path.split(norm_path)
+
+    if os.path.basename(dirname) in CIRCUIT_VARIANTS:
+        base_dir = os.path.dirname(dirname)
+    else:
+        base_dir = dirname
+
+    return [f"{base_dir}/{variant}/{filename}".lstrip("/") for variant in CIRCUIT_VARIANTS]
 
 
 def validate_entity(entity, kind, path, season, errors, warnings):
@@ -103,8 +117,12 @@ def validate_all():
         circuit = meta.get("Circuit")
         if isinstance(circuit, dict):
             svg_path = circuit.get("Svg_Path")
-            if not svg_path or not os.path.exists(svg_path):
-                errors.append(f"{path}: no existe el SVG del circuito '{svg_path}'")
+            if not svg_path:
+                errors.append(f"{path}: falta 'Svg_Path' en Meta.Circuit")
+            else:
+                for variant_path in get_circuit_variant_paths(svg_path):
+                    if not os.path.exists(variant_path):
+                        errors.append(f"{path}: no existe el SVG del circuito '{variant_path}'")
         else:
             warnings.append(f"{path}: Meta.Circuit es nulo (posible fallo puntual de Jolpica)")
 
