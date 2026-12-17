@@ -6,8 +6,9 @@ from urllib.request import Request, urlopen
 
 JOLPICA_BASE = "https://api.jolpi.ca/ergast/f1"
 F1DB_CIRCUITS_RAW_BASE = (
-    "https://raw.githubusercontent.com/TracingInsights/f1db/main/src/assets/circuits/black-outline"
+    "https://raw.githubusercontent.com/TracingInsights/f1db/main/src/assets/circuits"
 )
+CIRCUIT_VARIANTS = ("black-outline", "white-outline")
 HEADERS = {"User-Agent": "f1-fantasy-repo/1.0"}
 
 # circuitId de Jolpica -> (nombre SVG en src/circuits/, código ISO-3)
@@ -74,30 +75,36 @@ def fetch_season_schedule(season):
         return {}
 
 
-def ensure_circuit_svg(svg_slug, svg_path):
-    """Comprueba si existe el SVG del circuito y, si falta, lo descarga de f1db."""
-    if os.path.exists(svg_path):
-        return True
+def ensure_circuit_svgs(svg_slug, base_dir="src/circuits"):
+    """Comprueba si existen los SVG (black-outline y white-outline) y descarga los que falten."""
+    all_ok = True
 
-    url = f"{F1DB_CIRCUITS_RAW_BASE}/{svg_slug}.svg"
-    try:
-        req = Request(url, headers=HEADERS)
-        with urlopen(req, timeout=20) as resp:
-            svg_bytes = resp.read()
+    for variant in CIRCUIT_VARIANTS:
+        svg_path = f"{base_dir}/{variant}/{svg_slug}.svg"
+        if os.path.exists(svg_path):
+            continue
 
-        if b"<svg" not in svg_bytes.lower():
-            print(f"⚠️ Respuesta inválida al descargar SVG desde {url}")
-            return False
+        url = f"{F1DB_CIRCUITS_RAW_BASE}/{variant}/{svg_slug}.svg"
+        try:
+            req = Request(url, headers=HEADERS)
+            with urlopen(req, timeout=20) as resp:
+                svg_bytes = resp.read()
 
-        os.makedirs(os.path.dirname(svg_path), exist_ok=True)
-        with open(svg_path, "wb") as f:
-            f.write(svg_bytes)
+            if b"<svg" not in svg_bytes.lower():
+                print(f"⚠️ Respuesta inválida al descargar SVG desde {url}")
+                all_ok = False
+                continue
 
-        print(f"🆕 Circuito descargado automáticamente: {svg_path}")
-        return True
-    except (HTTPError, URLError, TimeoutError) as e:
-        print(f"⚠️ No se pudo descargar {svg_path} desde f1db ({e})")
-        return False
+            os.makedirs(os.path.dirname(svg_path), exist_ok=True)
+            with open(svg_path, "wb") as f:
+                f.write(svg_bytes)
+
+            print(f"🆕 Circuito descargado automáticamente: {svg_path}")
+        except (HTTPError, URLError, TimeoutError) as e:
+            print(f"⚠️ No se pudo descargar {svg_path} desde f1db ({e})")
+            all_ok = False
+
+    return all_ok
 
 
 def build_meta(season, race_id, race_info=None, generated_at=None, strict=False):
@@ -133,8 +140,8 @@ def build_meta(season, race_id, race_info=None, generated_at=None, strict=False)
         print(f"⚠️ circuitId no mapeado en CIRCUIT_MAP: '{jolpica_cid}'")
         svg_slug, country_code = jolpica_cid.replace("_", "-"), None
 
+    ensure_circuit_svgs(svg_slug)
     svg_path = f"src/circuits/{svg_slug}.svg"
-    ensure_circuit_svg(svg_slug, svg_path)
 
     country_name = COUNTRY_NAME_OVERRIDES.get(loc["country"], loc["country"])
     sprint_obj = race_info.get("Sprint")
