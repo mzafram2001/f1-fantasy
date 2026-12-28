@@ -43,9 +43,15 @@ f1-fantasy/
 │
 ├── src/
 │   ├── circuits/
-│   │   ├── austin.svg
-│   │   ├── bahrain.svg
-│   │   └── ...
+│   │   ├── black-outline/
+│   │   │   ├── austin.svg
+│   │   │   ├── bahrain.svg
+│   │   │   └── ...
+│   │   │ 
+│   │   └── white-outline/
+│   │       ├── austin.svg
+│   │       ├── bahrain.svg
+│   │       └── ...
 │   │
 │   ├── constructors/
 │   │   ├── alf-2023.svg
